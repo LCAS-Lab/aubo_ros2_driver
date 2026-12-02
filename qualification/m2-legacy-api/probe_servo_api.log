@@ -1,0 +1,10 @@
+[Info] [connector_asio.h:127] Connect to 192.168.22.2:30004
+[Info] [rpc.cpp:157] SDK INTERFACE VERSION: 0.26.0
+[Info] [rpc.cpp:158] SERVER INTERFACE VERSION: 0.24.0
+[Info] [connector_asio.h:197] RPC Client login
+[Info] [connector_asio.h:215] RPC Client logout
+[Info] [connector_asio.h:215] RPC Client logout
+[Info] [connector_asio.h:244] RPC client disconnected.
+Robot: rob1
+[PASS] getServoModeSelect(): 0
+[PASS] isServoModeEnabled(): false
