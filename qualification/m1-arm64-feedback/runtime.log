@@ -1,0 +1,221 @@
+[?2004h]0;developer@ubuntu: /wsdeveloper@ubuntu:/ws$ python3 - <<'PY'
+from pathlib import Path
+from ament_index_python.packages import get_package_share_directory
+
+[7msrc = Path(get_package_share_directory([27m
+[7m    "aubo_ros2_driver"[27m
+[7m)) / "launch/aubo_control.launch.py"[27m
+
+[7ms = src.read_text()[27m
+
+[7mstart = s.index("    chain = [joint_state_broadcaster_spawner]")[27m
+[7mend = s.index("    def continue_after_success", start)[27m
+
+[7ms = s[:start] + \[27m
+[7m    "    chain = [joint_state_broadcaster_spawner]\n" + s[end:][27m
+
+[7mfor line in [[27m
+[7m    "        controller_stopper_node,\n",[27m
+[7m    "        dashboard_client_node,\n",[27m
+[7m]:[27m
+[7m    assert line in s[27m
+[7m    s = s.replace(line, "")[27m
+
+[7mdst = Path("/tmp/aubo_feedback.launch.py")[27m
+[7mdst.write_text(s)[27m[7mprint(dst)[27m[7mPY[27m[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[Asrc = Path(get_package_share_directory(
+    "aubo_ros2_driver"
+)) / "launch/aubo_control.launch.py"
+
+s = src.read_text()
+
+start = s.index("    chain = [joint_state_broadcaster_spawner]")
+end = s.index("    def continue_after_success", start)
+
+s = s[:start] + \
+    "    chain = [joint_state_broadcaster_spawner]\n" + s[end:]
+
+for line in [
+    "        controller_stopper_node,\n",
+    "        dashboard_client_node,\n",
+]:
+    assert line in s
+    s = s.replace(line, "")
+
+dst = Path("/tmp/aubo_feedback.launch.py")
+dst.write_text(s)print(dst)PY
+[?2004l/tmp/aubo_feedback.launch.py
+[?2004h]0;developer@ubuntu: /wsdeveloper@ubuntu:/ws$ [7mread -rp "AUBO robot IP: " ROBOT_IP[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cread -rp "AUBO robot IP: " ROBOT_IP
+[?2004lAUBO robot IP: ^C
+[?2004h]0;developer@ubuntu: /wsdeveloper@ubuntu:/ws$ [7mros2 launch /tmp/aubo_feedback.launch.py \[27m
+[7m    aubo_type:=aubo_i10 \[27m
+[7m    robot_ip:=192.168.22.2 \[27m
+[7m    use_fake_hardware:=false \[27m
+[7m    launch_rviz:=false[27m[A[A[A[Aros2 launch /tmp/aubo_feedback.launch.py \
+    aubo_type:=aubo_i10 \
+    robot_ip:=192.168.22.2 \
+    use_fake_hardware:=false \
+    launch_rviz:=false
+[?2004l[INFO] [launch]: All log files can be found below /home/developer/.ros/log/2026-12-02-22-24-43-999119-ubuntu-32
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [aubo_ros2_control_node-1]: process started with pid [34]
+[INFO] [robot_state_publisher-2]: process started with pid [36]
+[robot_state_publisher-2] [INFO] [1796250284.317690260] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1796250284.317843502] [robot_state_publisher]: got segment ee_link
+[robot_state_publisher-2] [INFO] [1796250284.317859661] [robot_state_publisher]: got segment foreArm_Link
+[robot_state_publisher-2] [INFO] [1796250284.317868365] [robot_state_publisher]: got segment shoulder_Link
+[robot_state_publisher-2] [INFO] [1796250284.317875277] [robot_state_publisher]: got segment upperArm_Link
+[robot_state_publisher-2] [INFO] [1796250284.317881901] [robot_state_publisher]: got segment world
+[robot_state_publisher-2] [INFO] [1796250284.317888140] [robot_state_publisher]: got segment wrist1_Link
+[robot_state_publisher-2] [INFO] [1796250284.317894988] [robot_state_publisher]: got segment wrist2_Link
+[robot_state_publisher-2] [INFO] [1796250284.317901836] [robot_state_publisher]: got segment wrist3_Link
+[aubo_ros2_control_node-1] [WARN] [1796250284.325596216] [controller_manager]: [Deprecated] Passing the robot description parameter directly to the control_manager node is deprecated. Use '~/robot_description' topic from 'robot_state_publisher' instead.
+[aubo_ros2_control_node-1] [INFO] [1796250284.325982313] [resource_manager]: Loading hardware 'auboHardwareInterface' 
+[aubo_ros2_control_node-1] [INFO] [1796250284.327395088] [resource_manager]: Initialize hardware 'auboHardwareInterface' 
+[aubo_ros2_control_node-1] [INFO] [1796250284.327481549] [AuboHardwareInterface]: Cyclic timing: nominal_period_ms=5.000 servo_t_ms=10.000 watchdog_ms=50.000
+[aubo_ros2_control_node-1] [Info] [connector_asio.h:127] Connect to 192.168.22.2:30004
+[aubo_ros2_control_node-1] [Info] [rpc.cpp:157] SDK INTERFACE VERSION: 0.26.0
+[aubo_ros2_control_node-1] [Info] [rpc.cpp:158] SERVER INTERFACE VERSION: 0.24.0
+[aubo_ros2_control_node-1] [Info] [connector_asio.h:197] RPC Client login
+[aubo_ros2_control_node-1] [WARN] [1796250284.383826914] [AuboHardwareInterface]: Failed to read get_handguide_free_axis: rob1.RobotManage.getHandguideFreeAxes--32601: method not found: rob1.RobotManage.getHandguideFreeAxes
+[aubo_ros2_control_node-1] [WARN] [1796250284.385630873] [AuboHardwareInterface]: Failed to read get_handguide_feature: rob1.RobotManage.getHandguideFeature--32601: method not found: rob1.RobotManage.getHandguideFeature
+[aubo_ros2_control_node-1] [INFO] [1796250284.387141629] [resource_manager]: Successful initialization of hardware 'auboHardwareInterface'
+[aubo_ros2_control_node-1] [INFO] [1796250284.387914174] [controller_manager]: Setting component 'auboHardwareInterface' to 'inactive' state.
+[aubo_ros2_control_node-1] [INFO] [1796250284.388031706] [resource_manager]: 'configure' hardware 'auboHardwareInterface' 
+[aubo_ros2_control_node-1] [Info] [connector_rtde_tcp.h:305] RTDE client login succeed.
+[aubo_ros2_control_node-1] [Info] [connector_rtde_tcp.h:75] Start RTDE polling...
+[aubo_ros2_control_node-1] [Info] [connector_rtde_tcp.h:537] publish [100,{"chanel":0,"frequency":200.0,"segments":["R1_actual_q","R1_actual_qd","R1_robot_mode","R1_safety_mode","runtime_state","line_number"],"to_server":false,"trigger":6}]
+[aubo_ros2_control_node-1] [Error] [connector_rtde_tcp.h:379] Cannot find R1_handle_dev_state in input/output map
+[aubo_ros2_control_node-1] [Error] [connector_rtde_tcp.h:453] Check recipe FAILED
+[aubo_ros2_control_node-1] [ERROR] [1796250284.397479968] [AuboHardwareInterface]: Hardware configuration failed: RTDE status recipe rejected
+[aubo_ros2_control_node-1] [Info] [connector_asio.h:215] RPC Client logout
+[aubo_ros2_control_node-1] [Info] [connector_asio.h:215] RPC Client logout
+[aubo_ros2_control_node-1] [Info] [connector_asio.h:244] RPC client disconnected.
+[aubo_ros2_control_node-1] [Error] [connector_rtde_tcp.h:668] RTDE client recv package failed: Operation aborted.
+[aubo_ros2_control_node-1] [Info] [connector_rtde_tcp.h:82] Pause RTDE polling...
+[aubo_ros2_control_node-1] [Info] [connector_rtde_tcp.h:344] RTDE client disconnected.
+[aubo_ros2_control_node-1] [INFO] [1796250284.399616907] [resource_manager]: Failed to 'configure' hardware 'auboHardwareInterface'
+[aubo_ros2_control_node-1] terminate called after throwing an instance of 'std::runtime_error'
+[aubo_ros2_control_node-1]   what():  Failed to set the initial state of the component : auboHardwareInterface to inactive
+[ERROR] [aubo_ros2_control_node-1]: process has died [pid 34, exit code -6, cmd '/ws/install/aubo_ros2_driver/lib/aubo_ros2_driver/aubo_ros2_control_node --ros-args --params-file /tmp/launch_params_dqt_k1eu --params-file /tmp/aubo_controllers_i024wbnl.yaml --params-file /tmp/launch_params_6fe_1t71'].
+[INFO] [spawner-3]: process started with pid [61]
+[spawner-3] [INFO] [1796250286.740625784] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+^C[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[robot_state_publisher-2] [INFO] [1796250354.986770248] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 36]
+[INFO] [spawner-3]: process has finished cleanly [pid 61]
+[?2004h]0;developer@ubuntu: /wsdeveloper@ubuntu:/ws$ clear
+[?2004l[H[2J[3J[?2004h]0;developer@ubuntu: /wsdeveloper@ubuntu:/ws$ cd /ws
+
+python3 - <<'PY'
+from pathlib import Path
+import shutil
+
+p = Path(
+    "/ws/src/aubo_ros2_driver/"
+    "aubo_ros2_driver/src/aubo_hardware_interface.cpp"
+[7m)[27m
+
+[7ms = p.read_text()[27m
+
+[7mold_recipe = '"R1_handle_status", "R1_handle_dev_state"'[27m
+[7mold_parser = ([27m
+[7m    'handle_dev_state_ = '[27m
+[7m    'static_cast<int>(parser.popHandleStateType());'[27m
+[7m)[27m
+
+[7massert s.count(old_recipe) == 1[27m
+[7massert s.count(old_parser) == 1[27m
+
+[7mshutil.copy2(p, "/tmp/aubo_hardware_interface.cpp.original")[27m
+
+[7ms = s.replace(old_recipe, '"R1_handle_status"')[27m[7ms = s.replace([27m[7m    old_parser,[27m[7m    '// Legacy API diagnostic: handle device state unavailable.'[27m[7m)[27m[7mp.write_text(s)[27m[7mprint("Temporary diagnostic compatibility patch applied.")[27m[7mPY[27m[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A)
+
+s = p.read_text()
+
+old_recipe = '"R1_handle_status", "R1_handle_dev_state"'
+old_parser = (
+    'handle_dev_state_ = '
+    'static_cast<int>(parser.popHandleStateType());'
+)
+
+assert s.count(old_recipe) == 1
+assert s.count(old_parser) == 1
+
+shutil.copy2(p, "/tmp/aubo_hardware_interface.cpp.original")
+
+s = s.replace(old_recipe, '"R1_handle_status"')s = s.replace(    old_parser,    '// Legacy API diagnostic: handle device state unavailable.')p.write_text(s)print("Temporary diagnostic compatibility patch applied.")PY
+[?2004lTemporary diagnostic compatibility patch applied.
+[?2004h]0;developer@ubuntu: /wsdeveloper@ubuntu:/ws$ [7msource /opt/ros/humble/setup.bash[27m
+[7msource /ws/install/setup.bash[27m
+
+[7mCMAKE_BUILD_PARALLEL_LEVEL=4 colcon build \[27m
+[7m    --base-paths src/aubo_ros2_driver \[27m
+[7m    --packages-select aubo_ros2_driver \[27m
+[7m    --cmake-args -DCMAKE_BUILD_TYPE=Release[27m[A[A[A[A[A[Asource /opt/ros/humble/setup.bash
+source /ws/install/setup.bash
+
+CMAKE_BUILD_PARALLEL_LEVEL=4 colcon build \
+    --base-paths src/aubo_ros2_driver \
+    --packages-select aubo_ros2_driver \
+    --cmake-args -DCMAKE_BUILD_TYPE=Release
+[?2004l[0.3s] [0/0 complete]                     Starting >>> aubo_ros2_driver
+]0;colcon build [0/1 done] [1 ongoing][0.4s] [0/1 complete] [aubo_ros2_driver:build - 0.1s]                                                     [0.5s] [0/1 complete] [aubo_ros2_driver:build 87% - 0.2s]                                                         [0.6s] [0/1 complete] [aubo_ros2_driver:build 87% - 0.3s]                                                         [0.7s] [0/1 complete] [aubo_ros2_driver:build 87% - 0.4s]                                                         [0.8s] [0/1 complete] [aubo_ros2_driver:build 87% - 0.5s]                                                         [0.9s] [0/1 complete] [aubo_ros2_driver:build 87% - 0.6s]                                                         [1.0s] [0/1 complete] [aubo_ros2_driver:build 87% - 0.7s]                                                         [1.1s] [0/1 complete] [aubo_ros2_driver:build 87% - 0.8s]                                                         [1.2s] [0/1 complete] [aubo_ros2_driver:build 87% - 0.9s]                                                         [1.3s] [0/1 complete] [aubo_ros2_driver:build 87% - 1.0s]                                                         [1.4s] [0/1 complete] [aubo_ros2_driver:build 87% - 1.1s]                                                         [1.5s] [0/1 complete] [aubo_ros2_driver:build 87% - 1.2s]                                                         [1.6s] [0/1 complete] [aubo_ros2_driver:build 87% - 1.3s]                                                         [1.7s] [0/1 complete] [aubo_ros2_driver:build 87% - 1.4s]                                                         [1.8s] [0/1 complete] [aubo_ros2_driver:build 87% - 1.5s]                                                         [1.9s] [0/1 complete] [aubo_ros2_driver:build 87% - 1.6s]                                                         [2.0s] [0/1 complete] [aubo_ros2_driver:build 87% - 1.7s]                                                         [2.1s] [0/1 complete] [aubo_ros2_driver:build 87% - 1.8s]                                                         [2.2s] [0/1 complete] [aubo_ros2_driver:build 87% - 1.9s]                                                         [2.3s] [0/1 complete] [aubo_ros2_driver:build 87% - 2.0s]                                                         [2.4s] [0/1 complete] [aubo_ros2_driver:build 87% - 2.1s]                                                         [2.5s] [0/1 complete] [aubo_ros2_driver:build 87% - 2.2s]                                                         [2.6s] [0/1 complete] [aubo_ros2_driver:build 87% - 2.3s]                                                         [2.7s] [0/1 complete] [aubo_ros2_driver:build 87% - 2.4s]                                                         [2.8s] [0/1 complete] [aubo_ros2_driver:build 87% - 2.5s]                                                         [2.9s] [0/1 complete] [aubo_ros2_driver:build 87% - 2.6s]                                                         [3.0s] [0/1 complete] [aubo_ros2_driver:build 87% - 2.7s]                                                         [3.1s] [0/1 complete] [aubo_ros2_driver:build 87% - 2.8s]                                                         [3.2s] [0/1 complete] [aubo_ros2_driver:build 87% - 2.9s]                                                         [3.3s] [0/1 complete] [aubo_ros2_driver:build 87% - 3.0s]                                                         [3.4s] [0/1 complete] [aubo_ros2_driver:build 87% - 3.1s]                                                         [3.5s] [0/1 complete] [aubo_ros2_driver:build 87% - 3.2s]                                                         [3.6s] [0/1 complete] [aubo_ros2_driver:build 87% - 3.3s]                                                         [3.7s] [0/1 complete] [aubo_ros2_driver:build 87% - 3.4s]                                                         [3.8s] [0/1 complete] [aubo_ros2_driver:build 87% - 3.5s]                                                         [3.9s] [0/1 complete] [aubo_ros2_driver:build 87% - 3.6s]                                                         [4.0s] [0/1 complete] [aubo_ros2_driver:build 87% - 3.7s]                                                         [4.1s] [0/1 complete] [aubo_ros2_driver:build 87% - 3.8s]                                                         [4.2s] [0/1 complete] [aubo_ros2_driver:build 87% - 3.9s]                                                         [4.3s] [0/1 complete] [aubo_ros2_driver:build 87% - 4.0s]                                                         [4.4s] [0/1 complete] [aubo_ros2_driver:build 87% - 4.1s]                                                         [4.5s] [0/1 complete] [aubo_ros2_driver:build 87% - 4.2s]                                                         [4.6s] [0/1 complete] [aubo_ros2_driver:build 87% - 4.3s]                                                         [4.7s] [0/1 complete] [aubo_ros2_driver:build 87% - 4.4s]                                                         [4.8s] [0/1 complete] [aubo_ros2_driver:build 87% - 4.5s]                                                         [4.9s] [0/1 complete] [aubo_ros2_driver:build 87% - 4.6s]                                                         [5.0s] [0/1 complete] [aubo_ros2_driver:build 87% - 4.7s]                                                         [5.1s] [0/1 complete] [aubo_ros2_driver:build 87% - 4.8s]                                                         [5.2s] [0/1 complete] [aubo_ros2_driver:build 87% - 4.9s]                                                         [5.3s] [0/1 complete] [aubo_ros2_driver:build 87% - 5.0s]                                                         [5.4s] [0/1 complete] [aubo_ros2_driver:build 87% - 5.1s]                                                         [5.5s] [0/1 complete] [aubo_ros2_driver:build 87% - 5.2s]                                                         [5.6s] [0/1 complete] [aubo_ros2_driver:build 87% - 5.3s]                                                         [5.7s] [0/1 complete] [aubo_ros2_driver:build 87% - 5.4s]                                                         [5.8s] [0/1 complete] [aubo_ros2_driver:build 87% - 5.5s]                                                         [5.9s] [0/1 complete] [aubo_ros2_driver:build 87% - 5.6s]                                                         [6.0s] [0/1 complete] [aubo_ros2_driver:build 87% - 5.7s]                                                         [6.1s] [0/1 complete] [aubo_ros2_driver:build 87% - 5.8s]                                                         [6.2s] [0/1 complete] [aubo_ros2_driver:build 87% - 5.9s]                                                         [6.3s] [0/1 complete] [aubo_ros2_driver:build 87% - 6.0s]                                                         [6.4s] [0/1 complete] [aubo_ros2_driver:build 87% - 6.1s]                                                         [6.5s] [0/1 complete] [aubo_ros2_driver:build 87% - 6.2s]                                                         [6.6s] [0/1 complete] [aubo_ros2_driver:build 87% - 6.3s]                                                         [6.7s] [0/1 complete] [aubo_ros2_driver:build 87% - 6.4s]                                                         [6.8s] [0/1 complete] [aubo_ros2_driver:build 87% - 6.5s]                                                         [6.9s] [0/1 complete] [aubo_ros2_driver:build 87% - 6.6s]                                                         [7.0s] [0/1 complete] [aubo_ros2_driver:build 87% - 6.7s]                                                         [7.1s] [0/1 complete] [aubo_ros2_driver:build 87% - 6.8s]                                                         [7.2s] [0/1 complete] [aubo_ros2_driver:build 87% - 6.9s]                                                         [7.3s] [0/1 complete] [aubo_ros2_driver:build 87% - 7.0s]                                                         [7.4s] [0/1 complete] [aubo_ros2_driver:build 87% - 7.1s]                                                         [7.5s] [0/1 complete] [aubo_ros2_driver:build 87% - 7.2s]                                                         [7.6s] [0/1 complete] [aubo_ros2_driver:build 87% - 7.3s]                                                         [7.7s] [0/1 complete] [aubo_ros2_driver:build 87% - 7.4s]                                                         [7.8s] [0/1 complete] [aubo_ros2_driver:build 87% - 7.5s]                                                         [7.9s] [0/1 complete] [aubo_ros2_driver:build 87% - 7.6s]                                                         [8.0s] [0/1 complete] [aubo_ros2_driver:build 87% - 7.7s]                                                         [8.1s] [0/1 complete] [aubo_ros2_driver:build 87% - 7.8s]                                                         [8.2s] [0/1 complete] [aubo_ros2_driver:build 87% - 7.9s]                                                         [8.3s] [0/1 complete] [aubo_ros2_driver:build 87% - 8.0s]                                                         [8.4s] [0/1 complete] [aubo_ros2_driver:build 87% - 8.1s]                                                         [8.5s] [0/1 complete] [aubo_ros2_driver:build 87% - 8.2s]                                                         [8.6s] [0/1 complete] [aubo_ros2_driver:build 87% - 8.3s]                                                         [8.7s] [0/1 complete] [aubo_ros2_driver:build 87% - 8.4s]                                                         [8.8s] [0/1 complete] [aubo_ros2_driver:build 87% - 8.5s]                                                         [8.9s] [0/1 complete] [aubo_ros2_driver:build 87% - 8.6s]                                                         [9.0s] [0/1 complete] [aubo_ros2_driver:build 87% - 8.7s]                                                         [9.1s] [0/1 complete] [aubo_ros2_driver:build 87% - 8.8s]                                                         [9.2s] [0/1 complete] [aubo_ros2_driver:build 87% - 8.9s]                                                         [9.3s] [0/1 complete] [aubo_ros2_driver:build 87% - 9.0s]                                                         [9.4s] [0/1 complete] [aubo_ros2_driver:build 87% - 9.1s]                                                         [9.5s] [0/1 complete] [aubo_ros2_driver:build 87% - 9.2s]                                                         [9.6s] [0/1 complete] [aubo_ros2_driver:build 87% - 9.3s]                                                         [9.7s] [0/1 complete] [aubo_ros2_driver:build 87% - 9.4s]                                                         [9.8s] [0/1 complete] [aubo_ros2_driver:build 87% - 9.5s]                                                         [9.9s] [0/1 complete] [aubo_ros2_driver:build 87% - 9.6s]                                                         [10.0s] [0/1 complete] [aubo_ros2_driver:build 87% - 9.7s]                                                          [10.1s] [0/1 complete] [aubo_ros2_driver:build 87% - 9.8s]                                                          [10.2s] [0/1 complete] [aubo_ros2_driver:build 87% - 9.9s]                                                          [10.3s] [0/1 complete] [aubo_ros2_driver:build 87% - 10.0s]                                                           [10.4s] [0/1 complete] [aubo_ros2_driver:build 87% - 10.1s]                                                           [10.5s] [0/1 complete] [aubo_ros2_driver:build 87% - 10.2s]                                                           [10.6s] [0/1 complete] [aubo_ros2_driver:build 87% - 10.3s]                                                           [10.7s] [0/1 complete] [aubo_ros2_driver:build 87% - 10.4s]                                                           [10.8s] [0/1 complete] [aubo_ros2_driver:build 87% - 10.5s]                                                           [10.9s] [0/1 complete] [aubo_ros2_driver:build 87% - 10.6s]                                                           [11.0s] [0/1 complete] [aubo_ros2_driver:build 87% - 10.7s]                                                           [11.1s] [0/1 complete] [aubo_ros2_driver:build 87% - 10.8s]                                                           [11.3s] [0/1 complete] [aubo_ros2_driver:build 87% - 10.9s]                                                           [11.4s] [0/1 complete] [aubo_ros2_driver:build 87% - 11.0s]                                                           [11.5s] [0/1 complete] [aubo_ros2_driver:build 87% - 11.1s]                                                           [11.6s] [0/1 complete] [aubo_ros2_driver:build 87% - 11.2s]                                                           [11.7s] [0/1 complete] [aubo_ros2_driver:build 87% - 11.3s]                                                           [11.8s] [0/1 complete] [aubo_ros2_driver:build 87% - 11.4s]                                                           [11.9s] [0/1 complete] [aubo_ros2_driver:build 87% - 11.5s]                                                           [12.0s] [0/1 complete] [aubo_ros2_driver:build 87% - 11.7s]                                                           [12.1s] [0/1 complete] [aubo_ros2_driver:build 87% - 11.8s]                                                           [12.2s] [0/1 complete] [aubo_ros2_driver:build 87% - 11.9s]                                                           [12.3s] [0/1 complete] [aubo_ros2_driver:build 87% - 12.0s]                                                           [12.4s] [0/1 complete] [aubo_ros2_driver:build 87% - 12.1s]                                                           [12.5s] [0/1 complete] [aubo_ros2_driver:build 87% - 12.2s]                                                           [12.6s] [0/1 complete] [aubo_ros2_driver:build 87% - 12.3s]                                                           [12.7s] [0/1 complete] [aubo_ros2_driver:build 87% - 12.4s]                                                           [12.8s] [0/1 complete] [aubo_ros2_driver:build 87% - 12.5s]                                                           [12.9s] [0/1 complete] [aubo_ros2_driver:build 91% - 12.6s]                                                           [13.0s] [0/1 complete] [aubo_ros2_driver:build 91% - 12.7s]                                                           [13.1s] [0/1 complete] [aubo_ros2_driver:build 91% - 12.8s]                                                           [13.2s] [0/1 complete] [aubo_ros2_driver:build 95% - 12.9s]                                                           [13.3s] [0/1 complete] [aubo_ros2_driver:build 95% - 13.0s]                                                           [13.4s] [0/1 complete] [aubo_ros2_driver:build 95% - 13.1s]                                                           [13.5s] [0/1 complete] [aubo_ros2_driver:install - 13.2s]                                                         [13.6s] [0/1 complete] [aubo_ros2_driver:install - 13.3s]                                                         [13.7s] [0/1 complete] [aubo_ros2_driver:install - 13.4s]                                                         [13.8s] [0/1 complete] [aubo_ros2_driver:install - 13.5s]                                                         [13.9s] [0/1 complete] [aubo_ros2_driver:install - 13.6s]                                                         --- stderr: aubo_ros2_driver
+WARN: 无法自动 setcap /ws/build/aubo_ros2_driver/aubo_ros2_control_node，请运行: bash scripts/configure_aubo_realtime.sh
+WARN: 无法自动 setcap /ws/install/aubo_ros2_driver/lib/aubo_ros2_driver/aubo_ros2_control_node，请运行: bash scripts/configure_aubo_realtime.sh
+---
+Finished <<< aubo_ros2_driver [13.6s]
+]0;colcon build [1/1 done] [0 ongoing]
+Summary: 1 package finished [13.9s]
+  1 package had stderr output: aubo_ros2_driver
+[?2004h]0;developer@ubuntu: /wsdeveloper@ubuntu:/ws$ ^[[200~source /ws/install/setup.bash
+[?2004lbash: $'\E[200~source': command not found
+[?2004h]0;developer@ubuntu: /wsdeveloper@ubuntu:/ws$ 
+[?2004l[?2004h]0;developer@ubuntu: /wsdeveloper@ubuntu:/ws$ ros2 launch /tmp/aubo_feedback.launch.py \
+[?2004l[?2004h>     aubo_type:=aubo_i10 \
+[?2004l[?2004h>     robot_ip:=192.168.22.2 \
+[?2004l[?2004h>     use_fake_hardware:=false \
+[?2004l[?2004h>     launch_rviz:=false~
+[?2004l[INFO] [launch]: All log files can be found below /home/developer/.ros/log/2026-12-02-22-27-57-041333-ubuntu-226
+[INFO] [launch]: Default logging verbosity is set to INFO
+[ERROR] [launch]: Caught exception in launch (see debug for traceback): invalid condition expression, expected one of [true, 1, false, 0] but got 'false~', expanded from '<launch.substitutions.python_expression.PythonExpression object at 0xffff924ba6b0>'
+[?2004h]0;developer@ubuntu: /wsdeveloper@ubuntu:/ws$ [7mros2 launch /tmp/aubo_feedback.launch.py aubo_type:=aubo_i10 robot_ip:=192.168.22.2 use_fake_hardware:=false launch_rviz:=false[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cros2 launch /tmp/aubo_feedback.launch.py aubo_type:=aubo_i10 robot_ip:=192.168.22.2 use_fake_hardware:=false launch_rviz:=false
+[?2004l[INFO] [launch]: All log files can be found below /home/developer/.ros/log/2026-12-02-22-28-17-905342-ubuntu-254
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [aubo_ros2_control_node-1]: process started with pid [256]
+[INFO] [robot_state_publisher-2]: process started with pid [258]
+[robot_state_publisher-2] [INFO] [1796250498.218886405] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1796250498.219047454] [robot_state_publisher]: got segment ee_link
+[robot_state_publisher-2] [INFO] [1796250498.219066654] [robot_state_publisher]: got segment foreArm_Link
+[robot_state_publisher-2] [INFO] [1796250498.219077277] [robot_state_publisher]: got segment shoulder_Link
+[robot_state_publisher-2] [INFO] [1796250498.219084925] [robot_state_publisher]: got segment upperArm_Link
+[robot_state_publisher-2] [INFO] [1796250498.219091773] [robot_state_publisher]: got segment world
+[robot_state_publisher-2] [INFO] [1796250498.219098140] [robot_state_publisher]: got segment wrist1_Link
+[robot_state_publisher-2] [INFO] [1796250498.219104284] [robot_state_publisher]: got segment wrist2_Link
+[robot_state_publisher-2] [INFO] [1796250498.219110204] [robot_state_publisher]: got segment wrist3_Link
+[aubo_ros2_control_node-1] [WARN] [1796250498.225509638] [controller_manager]: [Deprecated] Passing the robot description parameter directly to the control_manager node is deprecated. Use '~/robot_description' topic from 'robot_state_publisher' instead.
+[aubo_ros2_control_node-1] [INFO] [1796250498.225902135] [resource_manager]: Loading hardware 'auboHardwareInterface' 
+[aubo_ros2_control_node-1] [INFO] [1796250498.227436987] [resource_manager]: Initialize hardware 'auboHardwareInterface' 
+[aubo_ros2_control_node-1] [INFO] [1796250498.227514968] [AuboHardwareInterface]: Cyclic timing: nominal_period_ms=5.000 servo_t_ms=10.000 watchdog_ms=50.000
+[aubo_ros2_control_node-1] [Info] [connector_asio.h:127] Connect to 192.168.22.2:30004
+[aubo_ros2_control_node-1] [Info] [rpc.cpp:157] SDK INTERFACE VERSION: 0.26.0
+[aubo_ros2_control_node-1] [Info] [rpc.cpp:158] SERVER INTERFACE VERSION: 0.24.0
+[aubo_ros2_control_node-1] [Info] [connector_asio.h:197] RPC Client login
+[aubo_ros2_control_node-1] [WARN] [1796250498.280881778] [AuboHardwareInterface]: Failed to read get_handguide_free_axis: rob1.RobotManage.getHandguideFreeAxes--32601: method not found: rob1.RobotManage.getHandguideFreeAxes
+[aubo_ros2_control_node-1] [WARN] [1796250498.282239966] [AuboHardwareInterface]: Failed to read get_handguide_feature: rob1.RobotManage.getHandguideFeature--32601: method not found: rob1.RobotManage.getHandguideFeature
+[aubo_ros2_control_node-1] [INFO] [1796250498.283380466] [resource_manager]: Successful initialization of hardware 'auboHardwareInterface'
+[aubo_ros2_control_node-1] [INFO] [1796250498.283924285] [controller_manager]: Setting component 'auboHardwareInterface' to 'inactive' state.
+[aubo_ros2_control_node-1] [INFO] [1796250498.284013785] [resource_manager]: 'configure' hardware 'auboHardwareInterface' 
+[aubo_ros2_control_node-1] [Info] [connector_rtde_tcp.h:305] RTDE client login succeed.
+[aubo_ros2_control_node-1] [Info] [connector_rtde_tcp.h:75] Start RTDE polling...
+[aubo_ros2_control_node-1] [Info] [connector_rtde_tcp.h:537] publish [100,{"chanel":0,"frequency":200.0,"segments":["R1_actual_q","R1_actual_qd","R1_robot_mode","R1_safety_mode","runtime_state","line_number"],"to_server":false,"trigger":0}]
+[aubo_ros2_control_node-1] [Info] [connector_rtde_tcp.h:537] publish [100,{"chanel":1,"frequency":50.0,"segments":["R1_actual_TCP_pose","R1_actual_TCP_speed","R1_actual_TCP_force","R1_actual_tool_pose","R1_standard_digital_input_bits","R1_tool_digital_input_bits","R1_configurable_digital_input_bits","R1_standard_digital_output_bits","R1_tool_digital_output_bits","R1_configurable_digital_output_bits","R1_standard_analog_input_values","R1_tool_analog_input_values","R1_standard_analog_output_values","R1_tool_analog_output_values","R1_actual_payload","R1_tool_button_status","R1_handle_status"],"to_server":false,"trigger":0}]
+[aubo_ros2_control_node-1] [INFO] [1796250498.291278402] [resource_manager]: Successful 'configure' of hardware 'auboHardwareInterface'
+[aubo_ros2_control_node-1] [WARN] [1796250498.300576572] [controller_manager]: 无法提升 RLIMIT_RTPRIO（CapEff=0000000000000000）。请运行 aubo_ros2_driver/scripts/configure_aubo_realtime.sh；rebuild 会清掉 setcap。若 getcap 已有 cap 仍为 0，检查挂载是否含 nosuid。
+[aubo_ros2_control_node-1] [WARN] [1796250498.300711222] [controller_manager]: Could not enable FIFO RT scheduling policy
+[INFO] [spawner-3]: process started with pid [295]
+[aubo_ros2_control_node-1] [INFO] [1796250500.963337306] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[spawner-3] [INFO] [1796250501.006652023] [spawner_joint_state_broadcaster]: [94mLoaded [1mjoint_state_broadcaster[0m
+[aubo_ros2_control_node-1] [INFO] [1796250501.008326038] [controller_manager]: Configuring controller 'joint_state_broadcaster'
+[aubo_ros2_control_node-1] [INFO] [1796250501.008521295] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[spawner-3] [INFO] [1796250501.027286205] [spawner_joint_state_broadcaster]: [92mConfigured and activated [1mjoint_state_broadcaster[0m
+[INFO] [spawner-3]: process has finished cleanly [pid 295]
